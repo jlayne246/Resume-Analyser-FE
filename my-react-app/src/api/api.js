@@ -6,9 +6,9 @@ export async function parseCV(file) {
 
     console.log('FormData prepared with file:', file.name);
 
-    console.log('Uploading CV to:', process.env.REACT_APP_LOCAL_BACKEND_URL);
+    console.log('Uploading CV to:', process.env.REACT_APP_PROD_BACKEND_URL);
 
-    const response = await fetch(`${process.env.REACT_APP_LOCAL_BACKEND_URL}/api/resumes/parse`, {
+    const response = await fetch(`${process.env.REACT_APP_PROD_BACKEND_URL}/api/resumes/parse`, {
         method: 'POST',
         body: formData,
         credentials: "include",
@@ -22,7 +22,7 @@ export async function parseCV(file) {
 }
 
 export async function retrieveCVData(){
-    const response = await fetch(`${process.env.REACT_APP_LOCAL_BACKEND_URL}/api/resumes/get`, {
+    const response = await fetch(`${process.env.REACT_APP_PROD_BACKEND_URL}/api/resumes/get`, {
         method: 'GET',
         credentials: "include",
     });
@@ -35,9 +35,9 @@ export async function retrieveCVData(){
 }
 
 export async function updateCV(data) {
-    console.log('Uploading CV to:', process.env.REACT_APP_LOCAL_BACKEND_URL);
+    console.log('Uploading CV to:', process.env.REACT_APP_PROD_BACKEND_URL);
 
-    const response = await fetch(`${process.env.REACT_APP_LOCAL_BACKEND_URL}/api/resumes/update`, {
+    const response = await fetch(`${process.env.REACT_APP_PROD_BACKEND_URL}/api/resumes/update`, {
         method: 'POST',
         body: JSON.stringify(data),
         credentials: "include",
@@ -57,7 +57,7 @@ export async function submitDreamJob(career) {
     console.log("Submitting dream job:", career);
     console.log("FormData contents:", Array.from(formData.entries()));
     
-    const response = await fetch(`${process.env.REACT_APP_LOCAL_BACKEND_URL}/api/feedback/generate`, {
+    const response = await fetch(`${process.env.REACT_APP_PROD_BACKEND_URL}/api/feedback/generate`, {
         method: 'POST',
         body: formData,
         credentials: "include",
