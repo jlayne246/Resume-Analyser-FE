@@ -12,7 +12,7 @@ function UploadCV() {
 
   const navigate = useNavigate();
 
-  console.log('env: ', process.env)
+  // console.log('env: ', process.env)
 
   const handleFileSubmission = async (event) => {
     event.preventDefault();
