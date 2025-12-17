@@ -4,9 +4,9 @@ export async function parseCV(file) {
     const formData = new FormData();
     formData.append('file', file);
 
-    console.log('FormData prepared with file:', file.name);
+    // console.log('FormData prepared with file:', file.name);
 
-    console.log('Uploading CV to:', process.env.REACT_APP_PROD_BACKEND_URL);
+    // console.log('Uploading CV to:', process.env.REACT_APP_PROD_BACKEND_URL);
 
     const response = await fetch(`${process.env.REACT_APP_PROD_BACKEND_URL}/api/resumes/parse`, {
         method: 'POST',
